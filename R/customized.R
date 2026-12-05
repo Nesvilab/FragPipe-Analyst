@@ -2319,6 +2319,24 @@ get_df_wide <- function(se) {
   return(wide)
 }
 
+# Column of the results table from get_results_proteins_customized() whose
+# values are the row names of `se`, i.e. the IDs plot_feature() expects.
+feature_id_column <- function(se) {
+  level <- metadata(se)$level
+  if (level %in% c("site", "peptide")) {
+    return("Index")
+  }
+  if (metadata(se)$exp == "TMT" && level == "gene") {
+    return("Gene Name")
+  }
+  return("Protein ID")
+}
+
+# IDs of the features in the selected rows of the results table.
+get_selected_features <- function(se, result_table, rows) {
+  as.character(result_table[rows, feature_id_column(se)])
+}
+
 plot_feature <- function(dep, protein, type, id="ID", show_gene = F){
   assertthat::assert_that(inherits(dep, "SummarizedExperiment"),
                           is.character(protein),

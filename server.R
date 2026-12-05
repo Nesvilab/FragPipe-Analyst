@@ -1444,22 +1444,7 @@ server <- function(input, output, session) {
       } else {
         data <- normalized_data()
       }
-      if (metadata(data)$exp == "TMT" & metadata(data)$level == "protein") {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Protein ID")]
-      } else if (metadata(data)$exp == "TMT" & metadata(data)$level == "gene") {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Gene Name")]
-      } else if (metadata(data)$exp == "TMT" & metadata(data)$level %in% c("site", "peptide")) {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Index")]
-      } else if (metadata(data)$exp == "DIA" & metadata(data)$level %in%  c("site", "peptide")) {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Index")]
-      } else if (metadata(data)$exp == "DIA") {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Protein ID")]
-      } else if (metadata(data)$exp == "LFQ" & metadata(data)$level %in% c("peptide", "site")) {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Index")]
-      } else {
-        protein_selected <- data_result()[input$contents_rows_selected, c("Protein ID")]
-      }
-      protein_selected <- as.character(protein_selected)
+      protein_selected <- get_selected_features(data, data_result(), input$contents_rows_selected)
       return(plot_feature(data, protein_selected, as.character(input$type), id="label", show_gene = input$show_gene_feature))
     })
      
