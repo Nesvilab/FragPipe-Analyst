@@ -83,3 +83,11 @@ docker run -it --platform=linux/amd64 -d -p 3838:3838 fragpipe-analyst
 # Open local interface
 http://localhost:3838/fragpipe-analyst/
 ```
+
+### Running tests
+
+From the repository root (uses the same libraries as the app):
+
+``` sh
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
