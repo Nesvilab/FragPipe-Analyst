@@ -1,5 +1,5 @@
 # Define UI for data upload app ----
-VERSION <- "v1.27"
+VERSION <- "v1.28"
 DEBUG <- T
 ENABLE_PEPTIDE_ANALYSIS <- T
 if (ENABLE_PEPTIDE_ANALYSIS) {
