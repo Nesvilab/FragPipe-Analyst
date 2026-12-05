@@ -1448,7 +1448,7 @@ server <- function(input, output, session) {
         protein_selected <- data_result()[input$contents_rows_selected, c("Protein ID")]
       } else if (metadata(data)$exp == "TMT" & metadata(data)$level == "gene") {
         protein_selected <- data_result()[input$contents_rows_selected, c("Gene Name")]
-      } else if (metadata(data)$exp == "TMT" & metadata(data)$level == "peptide") {
+      } else if (metadata(data)$exp == "TMT" & metadata(data)$level %in% c("site", "peptide")) {
         protein_selected <- data_result()[input$contents_rows_selected, c("Index")]
       } else if (metadata(data)$exp == "DIA" & metadata(data)$level %in%  c("site", "peptide")) {
         protein_selected <- data_result()[input$contents_rows_selected, c("Index")]
