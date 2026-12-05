@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+
+  test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    -
+      uses: actions/checkout@v4
+    -
+      uses: docker/setup-buildx-action@v3
+    -
+      # Build the app image so the tests use the same packages as the app.
+      # Layers are cached between runs, so only changed steps are rebuilt.
+      name: Build the Docker image
+      uses: docker/build-push-action@v6
+      with:
+        context: .
+        push: false
+        load: true
+        tags: fragpipe-analyst:test
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+    -
+      # --no-init-file skips .Rprofile (renv activation); the image installs
+      # its packages into the system library, not through renv.
+      name: Run tests
+      run: |
+        docker run --rm -w /srv/shiny-server/fragpipe-analyst fragpipe-analyst:test \
+          Rscript --no-init-file -e 'testthat::test_dir("tests/testthat", reporter = "summary")'
